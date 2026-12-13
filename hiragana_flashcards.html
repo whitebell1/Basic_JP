@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>초등 기초 히라가나 플래시카드</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFDF9;
+    --surface-soft: #EFECE4;
+    --card-front: #FFFDF8;
+    --card-back: #EEF5F0;
+    --text: #1F2623;
+    --muted: #5C6660;
+    --primary: #2F6F5E;
+    --primary-dark: #235548;
+    --primary-light: #E2EFEA;
+    --accent: #E07A5F;
+    --accent-light: #FCECE7;
+    --success: #2E7D32;
+    --success-light: #E8F5E9;
+    --border: #E2DDD2;
+    --shadow: 0 10px 28px rgba(31, 38, 35, 0.08);
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 56px;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(31, 38, 35, 0.04);
+  }
+
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-flag {
+    font-size: 1.5rem;
+  }
+
+  .brand-titles .step-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-titles h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-soft);
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-tab.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 20px 0;
+  }
+
+  /* Topic / Row Selector */
+  .topic-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(31, 38, 35, 0.03);
+  }
+
+  .topic-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .topic-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .total-badge {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .topic-pill {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .topic-pill:hover {
+    background: var(--surface-soft);
+    border-color: #CFC9BC;
+  }
+
+  .topic-pill.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+    font-weight: 700;
+  }
+
+  .topic-pill .pill-count {
+    font-size: 0.74rem;
+    opacity: 0.82;
+  }
+
+  /* Goal & Filter Bar */
+  .goal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(31, 38, 35, 0.03);
+  }
+
+  .goal-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .goal-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .goal-stat {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .progress-track {
+    height: 10px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #439A86);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 999px;
+  }
+
+  .sub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .status-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .status-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .status-btn.active {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: var(--primary);
+  }
+
+  .utility-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-soft);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .util-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .util-btn:hover {
+    background: var(--surface-soft);
+  }
+
+  /* Flashcard Stage */
+  .flashcard-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .complete-banner {
+    display: none;
+    width: 100%;
+    max-width: 560px;
+    background: var(--success-light);
+    border: 1.5px solid #A5D6A7;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .complete-banner.show {
+    display: block;
+  }
+
+  .complete-banner h2 {
+    font-size: 1.2rem;
+    color: var(--success);
+    margin-bottom: 6px;
+  }
+
+  .complete-banner p {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .card-stage {
+    width: 100%;
+    max-width: 560px;
+    height: 390px;
+    perspective: 1200px;
+    margin-bottom: 18px;
+  }
+
+  .card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+
+  .card-3d.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .face-front {
+    background: var(--card-front);
+  }
+
+  .face-back {
+    background: var(--card-back);
+    transform: rotateY(180deg);
+  }
+
+  .face-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .situation-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-soft);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .counter-pill {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .face-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .big-emoji {
+    font-size: 3.75rem;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+
+  .kana-main {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .reading-hint {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    min-height: 28px;
+  }
+
+  .reading-hint.hidden {
+    visibility: hidden;
+  }
+
+  .face-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .sound-btn {
+    border: 1.5px solid var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .sound-btn:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .flip-guide {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Back face layout */
+  .back-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .learned-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .learned-pill.is-learned {
+    background: var(--success-light);
+    color: var(--success);
+    border-color: #A5D6A7;
+  }
+
+  .back-word {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .back-meaning {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .back-pron {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .back-tip {
+    font-size: 0.85rem;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.75);
+    padding: 8px 14px;
+    border-radius: 12px;
+    max-width: 95%;
+  }
+
+  .back-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Navigation & Mastery Bar */
+  .nav-row {
+    width: 100%;
+    max-width: 560px;
+    display: grid;
+    grid-template-columns: 1fr auto auto 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .btn:hover {
+    background: var(--surface-soft);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-review {
+    background: var(--accent-light);
+    color: #9E3B22;
+    border-color: #F3BEB0;
+  }
+
+  .btn-master {
+    background: var(--success-light);
+    color: var(--success);
+    border-color: #A5D6A7;
+  }
+
+  .shortcut-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  kbd {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 0.75rem;
+    font-family: inherit;
+  }
+
+  /* Quiz Section */
+  .quiz-box {
+    display: none;
+    max-width: 620px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .quiz-box.active {
+    display: block;
+  }
+
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .quiz-question-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px 18px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .quiz-kana {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 3.6rem;
+    font-weight: 700;
+    margin: 6px 0;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-opt {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    background: var(--surface-soft);
+    border-color: var(--primary);
+  }
+
+  .quiz-opt.correct {
+    background: var(--success-light);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .quiz-opt.wrong {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: #9E3B22;
+  }
+
+  .quiz-feedback {
+    min-height: 24px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  /* Overview Grid */
+  .overview-box {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .overview-box.active {
+    display: block;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .mini-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mini-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .mini-card.learned {
+    background: var(--success-light);
+    border-color: #A5D6A7;
+  }
+
+  .mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mini-kana {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .mini-sound {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .mini-meaning {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .mini-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .footer-bar {
+    max-width: 1040px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .reset-link {
+    background: none;
+    border: none;
+    color: var(--muted);
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 60;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .card-stage {
+      height: 340px;
+    }
+    .kana-main {
+      font-size: 4rem;
+    }
+    .nav-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .quiz-options {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-flag">🇯🇵</span>
+      <div class="brand-titles">
+        <div class="step-label" id="headerStepLabel">1단계 아행(あ行) 히라가나 5글자</div>
+        <h1>히라가나 말하기 플래시카드</h1>
+      </div>
+    </div>
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="flashcard">플래시카드</button>
+      <button class="nav-tab" data-tab="quiz">미니 퀴즈</button>
+      <button class="nav-tab" data-tab="overview">한눈에 보기</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="topic-panel">
+    <div class="topic-header">
+      <div class="topic-title">📚 학습 주제 선택 <span id="topicCountText">총 12개</span></div>
+      <div class="total-badge" id="totalLearnedBadge">전체 누적 0 / 60개 외움</div>
+    </div>
+    <div class="topic-pills" id="topicPills"></div>
+  </section>
+
+  <!-- Tab 1: Flashcard -->
+  <section id="tab-flashcard" class="flashcard-area">
+    <div class="goal-card">
+      <div class="goal-top">
+        <div class="goal-label" id="goalTitle">아행 히라가나 외우기 목표</div>
+        <div class="goal-stat" id="goalStat">0 / 5 외웠어요!</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="goalProgressFill"></div>
+      </div>
+      <div class="sub-controls">
+        <div class="status-filters" id="statusFilters">
+          <button class="status-btn active" data-filter="all">전체 (5)</button>
+          <button class="status-btn" data-filter="learning">연습 중 (5)</button>
+          <button class="status-btn" data-filter="learned">외웠어요 (0)</button>
+        </div>
+        <div class="utility-actions">
+          <label class="toggle-chip">
+            <input type="checkbox" id="hintToggle" checked>
+            <span>앞면 발음 힌트</span>
+          </label>
+          <button class="util-btn" id="shuffleBtn">🔀 섞기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="complete-banner" id="completeBanner">
+      <h2>🎉 모두 외웠어요!</h2>
+      <p>대단해요! '전체' 탭으로 돌아가서 다시 복습하거나 미니 퀴즈에 도전해 보세요.</p>
+      <button class="btn btn-primary" id="goOverviewBtn">전체 카드 보기</button>
+    </div>
+
+    <div class="card-stage" id="cardStage">
+      <div class="card-3d" id="card3d">
+        <!-- Front -->
+        <div class="face face-front">
+          <div class="face-top">
+            <span class="situation-tag" id="frontSituation">사탕이나 비를 뜻하는 글자</span>
+            <span class="counter-pill" id="cardCounter">1 / 5</span>
+          </div>
+          <div class="face-center">
+            <div class="big-emoji" id="frontEmoji">🍬</div>
+            <div class="kana-main" id="frontKana">あ</div>
+            <div class="reading-hint" id="frontHint">아 [a]</div>
+          </div>
+          <div class="face-bottom">
+            <button class="sound-btn" id="frontSoundBtn">🔊 소리 듣기</button>
+            <span class="flip-guide">눌러서 뜻 확인</span>
+          </div>
+        </div>
+
+        <!-- Back -->
+        <div class="face face-back">
+          <div class="face-top">
+            <span class="back-badge">💡 발음 &amp; 예시 단어</span>
+            <span class="learned-pill" id="backLearnedBadge">연습 중</span>
+          </div>
+          <div class="face-center">
+            <div class="back-meaning" id="backPron">아 [a]</div>
+            <div class="back-word" id="backWord">あめ (아메)</div>
+            <div class="back-pron" id="backMeaning">사탕 · 비</div>
+            <div class="back-tip" id="backTip">입을 크게 '아' 하고 벌리며 소리 내어 읽어보세요.</div>
+          </div>
+          <div class="face-bottom">
+            <div class="back-actions">
+              <button class="sound-btn" id="backSoundBtn">🔊 다시 듣기</button>
+              <button class="util-btn" id="backFlipBtn">↻ 다시 뒤집기</button>
+            </div>
+            <span class="flip-guide">아래 버튼으로 학습 상태 표시</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" id="prevBtn">◀ 이전</button>
+      <button class="btn btn-review" id="markReviewBtn">더 연습할래요</button>
+      <button class="btn btn-master" id="markLearnedBtn">외웠어요!</button>
+      <button class="btn btn-primary" id="nextBtn">다음 ▶</button>
+    </div>
+
+    <div class="shortcut-hint">
+      키보드 단축키: <kbd>Space</kbd> 뒤집기 · <kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>S</kbd> 소리 듣기
+    </div>
+  </section>
+
+  <!-- Tab 2: Mini Quiz -->
+  <section id="tab-quiz" class="quiz-box">
+    <div class="quiz-header">
+      <div class="topic-title" id="quizTopicTitle">아행 히라가나 뜻 맞히기 퀴즈</div>
+      <div class="goal-stat" id="quizScoreText">점수: 0 · 연속 정답: 0🔥</div>
+    </div>
+    <div class="quiz-question-card">
+      <div class="situation-tag" id="quizPromptLabel">이 히라가나의 발음은 무엇일까요?</div>
+      <div class="quiz-kana" id="quizKana">あ</div>
+      <div class="back-pron" id="quizWordSub">예시: あめ (아메)</div>
+      <button class="sound-btn" style="margin-top: 12px;" id="quizSoundBtn">🔊 발음 듣기</button>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div style="display: flex; justify-content: flex-end;">
+      <button class="btn btn-primary" id="nextQuizBtn">다음 문제 ▶</button>
+    </div>
+  </section>
+
+  <!-- Tab 3: Overview -->
+  <section id="tab-overview" class="overview-box">
+    <div class="topic-header">
+      <div>
+        <div class="topic-title" id="overviewTitle">아행 히라가나 한눈에 보기</div>
+        <div class="shortcut-hint" style="text-align: left;">카드를 누르면 해당 카드로 이동하고, 스피커를 누르면 소리가 나요.</div>
+      </div>
+      <span class="total-badge" id="overviewStat">0 / 5 외움</span>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </section>
+</main>
+
+<footer class="footer-bar">
+  <span>학습 기록은 브라우저에 자동 저장됩니다.</span>
+  <button class="reset-link" id="resetProgressBtn">전체 학습 기록 초기화</button>
+</footer>
+
+<div class="toast" id="toast">알림 메시지</div>
+
+<script>
+const TOPICS = [
+  {
+    id: "a",
+    step: "1단계",
+    name: "아행 (あ行)",
+    emoji: "🅰️",
+    goalLabel: "아행 히라가나 외우기 목표",
+    cards: [
+      { id: "a-1", char: "あ", pron: "아 [a]", emoji: "🍬", situation: "사탕이나 비를 뜻하는 글자", word: "あめ", reading: "아메", meaning: "사탕 · 비", tip: "입을 크게 벌려 '아' 하고 맑게 발음해 보세요." },
+      { id: "a-2", char: "い", pron: "이 [i]", emoji: "🐶", situation: "귀여운 강아지를 뜻하는 글자", word: "いぬ", reading: "이누", meaning: "강아지", tip: "입꼬리를 살짝 옆으로 당기며 '이' 하고 발음해요." },
+      { id: "a-3", char: "う", pron: "우 [u]", emoji: "🌊", situation: "넓고 푸른 바다를 뜻하는 글자", word: "うみ", reading: "우미", meaning: "바다", tip: "한국어 '우'보다 입술을 덜 내밀고 자연스럽게 '우' 해요." },
+      { id: "a-4", char: "え", pron: "에 [e]", emoji: "🚉", situation: "전철이 멈추는 역을 뜻하는 글자", word: "えき", reading: "에키", meaning: "역", tip: "'에' 발음을 선명하게 내며 소리 내어 읽어보세요." },
+      { id: "a-5", char: "お", pron: "오 [o]", emoji: "👹", situation: "동화 속 도깨비를 뜻하는 글자", word: "おに", reading: "오니", meaning: "도깨비", tip: "입술을 동그랗게 모아 '오' 하고 소리 내세요." }
+    ]
+  },
+  {
+    id: "ka",
+    step: "2단계",
+    name: "카행 (か行)",
+    emoji: "🐢",
+    goalLabel: "카행 히라가나 외우기 목표",
+    cards: [
+      { id: "ka-1", char: "か", pron: "카 [ka]", emoji: "🐢", situation: "느릿느릿 걷는 거북이 글자", word: "かめ", reading: "카메", meaning: "거북이", tip: "목구멍에서 가볍게 '카' 소리를 내보세요." },
+      { id: "ka-2", char: "き", pron: "키 [ki]", emoji: "🦊", situation: "꼬리가 긴 여우를 뜻하는 글자", word: "きつね", reading: "키츠네", meaning: "여우", tip: "'키' 하고 경쾌하게 발음해 보세요." },
+      { id: "ka-3", char: "く", pron: "쿠 [ku]", emoji: "👟", situation: "발에 신는 신발을 뜻하는 글자", word: "くつ", reading: "쿠츠", meaning: "신발", tip: "'쿠' 하고 짧고 깔끔하게 소리 내세요." },
+      { id: "ka-4", char: "け", pron: "케 [ke]", emoji: "🏞️", situation: "눈에 보이는 풍경·경치 글자", word: "けしき", reading: "케시키", meaning: "경치", tip: "'케' 발음으로 힘차게 읽어보세요." },
+      { id: "ka-5", char: "こ", pron: "코 [ko]", emoji: "🧒", situation: "어린이나 아이를 뜻하는 글자", word: "こども", reading: "코도모", meaning: "어린이", tip: "'코' 하고 또렷하게 발음해 보세요." }
+    ]
+  },
+  {
+    id: "sa",
+    step: "3단계",
+    name: "사행 (さ行)",
+    emoji: "🌸",
+    goalLabel: "사행 히라가나 외우기 목표",
+    cards: [
+      { id: "sa-1", char: "さ", pron: "사 [sa]", emoji: "🌸", situation: "봄에 피는 벚꽃을 뜻하는 글자", word: "さくら", reading: "사쿠라", meaning: "벚꽃", tip: "'사' 하고 혀끝을 살짝 대며 발음해요." },
+      { id: "sa-2", char: "し", pron: "시 [shi]", emoji: "🏝️", situation: "물 위에 떠 있는 섬을 뜻하는 글자", word: "しま", reading: "시마", meaning: "섬", tip: "한국어 '시'와 비슷하게 '시' 하고 소리 내세요." },
+      { id: "sa-3", char: "す", pron: "스 [su]", emoji: "🍉", situation: "여름철 시원한 수박 글자", word: "すいか", reading: "스이카", meaning: "수박", tip: "'스' 하고 바람이 살짝 새듯 가볍게 발음해요." },
+      { id: "sa-4", char: "せ", pron: "세 [se]", emoji: "👩‍🏫", situation: "학교에서 가르쳐 주시는 선생님", word: "せんせい", reading: "센세이", meaning: "선생님", tip: "'세' 하고 바르게 발음해 보세요." },
+      { id: "sa-5", char: "そ", pron: "소 [so]", emoji: "☁️", situation: "머리 위로 펼쳐진 하늘 글자", word: "そら", reading: "소라", meaning: "하늘", tip: "'소' 하고 부드럽게 읽어보세요." }
+    ]
+  },
+  {
+    id: "ta",
+    step: "4단계",
+    name: "타행 (た行)",
+    emoji: "🌙",
+    goalLabel: "타행 히라가나 외우기 목표",
+    cards: [
+      { id: "ta-1", char: "た", pron: "타 [ta]", emoji: "🥚", situation: "동그란 달걀을 뜻하는 글자", word: "たまご", reading: "타마고", meaning: "달걀", tip: "'타' 하고 혀를 튕기듯 발음해요." },
+      { id: "ta-2", char: "ち", pron: "치 [chi]", emoji: "🗺️", situation: "길을 찾아보는 지도 글자", word: "ちず", reading: "치즈", meaning: "지도", tip: "'치' 하고 밝게 발음해 보세요." },
+      { id: "ta-3", char: "つ", pron: "츠 [tsu]", emoji: "🌙", situation: "밤하늘에 뜨는 달을 뜻하는 글자", word: "つき", reading: "츠키", meaning: "달", tip: "'츠' 하고 짧고 힘 있게 발음해요." },
+      { id: "ta-4", char: "て", pron: "테 [te]", emoji: "✉️", situation: "마음을 담아 쓰는 편지 글자", word: "てがみ", reading: "테가미", meaning: "편지", tip: "'테' 하고 또렷하게 읽어보세요." },
+      { id: "ta-5", char: "と", pron: "토 [to]", emoji: "⏰", situation: "시간을 알려주는 시계 글자", word: "とけい", reading: "토케이", meaning: "시계", tip: "'토' 하고 짧게 소리 내세요." }
+    ]
+  },
+  {
+    id: "na",
+    step: "5단계",
+    name: "나행 (な行)",
+    emoji: "🐱",
+    goalLabel: "나행 히라가나 외우기 목표",
+    cards: [
+      { id: "na-1", char: "な", pron: "나 [na]", emoji: "☀️", situation: "따뜻하고 뜨거운 여름 글자", word: "なつ", reading: "나츠", meaning: "여름", tip: "혀끝을 윗잇몸에 대며 '나' 하고 발음해요." },
+      { id: "na-2", char: "に", pron: "니 [ni]", emoji: "🍖", situation: "맛있는 고기를 뜻하는 글자", word: "にく", reading: "니쿠", meaning: "고기", tip: "'니' 하고 부드럽게 소리 내세요." },
+      { id: "na-3", char: "ぬ", pron: "누 [nu]", emoji: "🧸", situation: "포근한 봉제인형을 뜻하는 글자", word: "ぬいぐるみ", reading: "누이구루미", meaning: "봉제인형", tip: "'누' 하고 자연스럽게 발음해 보세요." },
+      { id: "na-4", char: "ね", pron: "네 [ne]", emoji: "🐱", situation: "야옹 우는 고양이를 뜻하는 글자", word: "ねこ", reading: "네코", meaning: "고양이", tip: "'네' 하고 경쾌하게 읽어보세요." },
+      { id: "na-5", char: "の", pron: "노 [no]", emoji: "🍙", situation: "김밥에 쓰는 김이나 풀 글자", word: "のり", reading: "노리", meaning: "김 · 풀", tip: "'노' 하고 둥글게 발음해요." }
+    ]
+  },
+  {
+    id: "ha",
+    step: "6단계",
+    name: "하행 (は行)",
+    emoji: "🌷",
+    goalLabel: "하행 히라가나 외우기 목표",
+    cards: [
+      { id: "ha-1", char: "は", pron: "하 [ha]", emoji: "🌷", situation: "예쁘게 피어난 꽃을 뜻하는 글자", word: "はな", reading: "하나", meaning: "꽃", tip: "입을 열고 '하' 하고 시원하게 발음해요." },
+      { id: "ha-2", char: "ひ", pron: "히 [hi]", emoji: "✈️", situation: "하늘을 나는 비행기 글자", word: "ひこうき", reading: "히코오키", meaning: "비행기", tip: "'히' 하고 맑게 소리 내세요." },
+      { id: "ha-3", char: "ふ", pron: "후 [fu]", emoji: "🚢", situation: "물 위를 달리는 배를 뜻하는 글자", word: "ふね", reading: "후네", meaning: "배", tip: "위아래 입술을 살짝 좁혀 '후' 하고 불 듯 발음해요." },
+      { id: "ha-4", char: "へ", pron: "헤 [he]", emoji: "🛏️", situation: "집 안의 방을 뜻하는 글자", word: "へや", reading: "헤야", meaning: "방", tip: "'헤' 하고 가볍게 발음해 보세요." },
+      { id: "ha-5", char: "ほ", pron: "호 [ho]", emoji: "⭐", situation: "밤하늘에서 반짝이는 별 글자", word: "ほし", reading: "호시", meaning: "별", tip: "'호' 하고 둥글고 맑게 읽어보세요." }
+    ]
+  },
+  {
+    id: "ma",
+    step: "7단계",
+    name: "마행 (ま行)",
+    emoji: "👓",
+    goalLabel: "마행 히라가나 외우기 목표",
+    cards: [
+      { id: "ma-1", char: "ま", pron: "마 [ma]", emoji: "🪟", situation: "바깥을 내다보는 창문 글자", word: "まど", reading: "마도", meaning: "창문", tip: "입술을 다물었다 열며 '마' 하고 발음해요." },
+      { id: "ma-2", char: "み", pron: "미 [mi]", emoji: "💧", situation: "시원하게 마시는 물을 뜻하는 글자", word: "みず", reading: "미즈", meaning: "물", tip: "'미' 하고 부드럽게 소리 내세요." },
+      { id: "ma-3", char: "む", pron: "무 [mu]", emoji: "🐞", situation: "풀밭에 사는 작은 벌레 글자", word: "むし", reading: "무시", meaning: "벌레", tip: "'무' 하고 짧게 발음해 보세요." },
+      { id: "ma-4", char: "め", pron: "메 [me]", emoji: "👓", situation: "눈에 쓰는 안경을 뜻하는 글자", word: "めがね", reading: "메가네", meaning: "안경", tip: "'메' 하고 또렷하게 읽어보세요." },
+      { id: "ma-5", char: "も", pron: "모 [mo]", emoji: "🍑", situation: "달콤한 복숭아를 뜻하는 글자", word: "もも", reading: "모모", meaning: "복숭아", tip: "'모' 하고 따뜻하게 발음해요." }
+    ]
+  },
+  {
+    id: "ya",
+    step: "8단계",
+    name: "야행 (や行)",
+    emoji: "⛰️",
+    goalLabel: "야행 히라가나 외우기 목표",
+    cards: [
+      { id: "ya-1", char: "や", pron: "야 [ya]", emoji: "⛰️", situation: "높고 웅장한 산을 뜻하는 글자", word: "やま", reading: "야마", meaning: "산", tip: "'야' 하고 활기차게 발음해 보세요." },
+      { id: "ya-2", char: "ゆ", pron: "유 [yu]", emoji: "❄️", situation: "하얗게 내리는 눈을 뜻하는 글자", word: "ゆき", reading: "유키", meaning: "눈", tip: "'유' 하고 맑게 소리 내세요." },
+      { id: "ya-3", char: "よ", pron: "요 [yo]", emoji: "🌃", situation: "어두워진 밤을 뜻하는 글자", word: "よる", reading: "요루", meaning: "밤", tip: "'요' 하고 차분하게 읽어보세요." }
+    ]
+  },
+  {
+    id: "ra",
+    step: "9단계",
+    name: "라행 (ら行)",
+    emoji: "🦁",
+    goalLabel: "라행 히라가나 외우기 목표",
+    cards: [
+      { id: "ra-1", char: "ら", pron: "라 [ra]", emoji: "🦁", situation: "갈기가 멋진 사자를 뜻하는 글자", word: "らいおん", reading: "라이온", meaning: "사자", tip: "혀끝을 윗잇몸에 가볍게 대며 '라' 하고 발음해요." },
+      { id: "ra-2", char: "り", pron: "리 [ri]", emoji: "🍎", situation: "빨갛고 맛있는 사과 글자", word: "りんご", reading: "링고", meaning: "사과", tip: "'리' 하고 부드럽게 소리 내세요." },
+      { id: "ra-3", char: "る", pron: "루 [ru]", emoji: "🏠", situation: "집을 지키는 집 보기 글자", word: "るすばん", reading: "루스반", meaning: "집 보기", tip: "'루' 하고 자연스럽게 발음해 보세요." },
+      { id: "ra-4", char: "れ", pron: "레 [re]", emoji: "🍋", situation: "새콤달콤한 레몬 글자", word: "れもん", reading: "레몬", meaning: "레몬", tip: "'레' 하고 밝게 읽어보세요." },
+      { id: "ra-5", char: "ろ", pron: "로 [ro]", emoji: "🚀", situation: "우주로 날아가는 로켓 글자", word: "ろけっと", reading: "로켓토", meaning: "로켓", tip: "'로' 하고 힘차게 소리 내세요." }
+    ]
+  },
+  {
+    id: "wa",
+    step: "10단계",
+    name: "와·ん행 (わ・を・ん)",
+    emoji: "🐊",
+    goalLabel: "와·ん행 히라가나 외우기 목표",
+    cards: [
+      { id: "wa-1", char: "わ", pron: "와 [wa]", emoji: "🐊", situation: "강가에 사는 악어를 뜻하는 글자", word: "わに", reading: "와니", meaning: "악어", tip: "'와' 하고 넓고 밝게 발음해 보세요." },
+      { id: "wa-2", char: "を", pron: "오 [o/wo]", emoji: "🥤", situation: "목적어를 나타내는 조사 글자", word: "みずをのむ", reading: "미즈오 노무", meaning: "물을 마시다", tip: "단어 읽기에서는 '오'로 발음하는 경우가 많아요." },
+      { id: "wa-3", char: "ん", pron: "응 [n]", emoji: "🍞", situation: "고소한 빵을 뜻하는 받침 글자", word: "ぱん", reading: "팡", meaning: "빵", tip: "글자 끝에 와서 '응/ㄴ/ㅁ'처럼 받침 소리를 내요." }
+    ]
+  },
+  {
+    id: "daku",
+    step: "11단계",
+    name: "탁음·반탁음 (が・ざ・だ・ば・ぱ)",
+    emoji: "🐸",
+    goalLabel: "탁음·반탁음 외우기 목표",
+    cards: [
+      { id: "dk-1", char: "が", pron: "가 [ga]", emoji: "🐸", situation: "개굴개굴 개구리 글자", word: "かえる / がえる", reading: "카에루", meaning: "개구리", tip: "점 두 개(゛)가 붙으면 목울림이 더해져 '가' 소리가 나요." },
+      { id: "dk-2", char: "ざ", pron: "자 [za]", emoji: "🪑", situation: "앉는 의자를 뜻하는 글자", word: "ざいす", reading: "자이스", meaning: "좌석·의자", tip: "'자' 하고 선명하게 발음해 보세요." },
+      { id: "dk-3", char: "だ", pron: "다 [da]", emoji: "🐙", situation: "다리가 여덟 개인 문어 글자", word: "たこ / だこ", reading: "타코", meaning: "문어", tip: "'다' 하고 힘 있게 읽어보세요." },
+      { id: "dk-4", char: "ば", pron: "바 [ba]", emoji: "🚌", situation: "함께 타는 버스 글자", word: "ばす", reading: "바스", meaning: "버스", tip: "입술을 붙였다 떼며 '바' 하고 발음해요." },
+      { id: "dk-5", char: "ぱ", pron: "파 [pa]", emoji: "🐼", situation: "귀여운 판다를 뜻하는 글자", word: "ぱんだ", reading: "판다", meaning: "판다", tip: "동그라미(゜)가 붙으면 '파' 하고 톡 튀는 소리가 나요." }
+    ]
+  },
+  {
+    id: "yoon",
+    step: "12단계",
+    name: "요음 (きゃ・しゃ・ちゃ・にゃ)",
+    emoji: "🐱",
+    goalLabel: "요음 히라가나 외우기 목표",
+    cards: [
+      { id: "yn-1", char: "きゃ", pron: "캬 [kya]", emoji: "🏕️", situation: "즐거운 캠프를 뜻하는 글자", word: "きゃんぷ", reading: "캰푸", meaning: "캠프", tip: "작은 'ゃ'가 붙어 한 박자로 이어서 '캬' 하고 발음해요." },
+      { id: "yn-2", char: "しゃ", pron: "샤 [sha]", emoji: "📷", situation: "사진을 찍을 때 쓰는 글자", word: "しゃしん", reading: "샤신", meaning: "사진", tip: "'샤' 하고 부드럽게 이어 읽어보세요." },
+      { id: "yn-3", char: "ちゃ", pron: "챠 [cha]", emoji: "🍵", situation: "따뜻한 차를 뜻하는 글자", word: "おちゃ", reading: "오차", meaning: "차(お茶)", tip: "'챠' 하고 한 박자로 소리 내세요." },
+      { id: "yn-4", char: "にゃ", pron: "냐 [nya]", emoji: "🐈", situation: "고양이 울음소리 글자", word: "にゃあ", reading: "냐아", meaning: "야옹", tip: "'냐' 하고 귀엽게 발음해 보세요." }
+    ]
+  }
+];
+
+const STORAGE_KEY = "elementary_hiragana_flashcards_v1";
+
+let state = {
+  topicId: TOPICS[0].id,
+  tab: "flashcard",
+  filter: "all",
+  cardIndex: 0,
+  isFlipped: false,
+  showHint: true,
+  learnedIds: [],
+  quizScore: 0,
+  quizStreak: 0,
+  currentQuiz: null
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) {
+      state.learnedIds = Array.isArray(saved.learnedIds) ? saved.learnedIds : [];
+      state.showHint = saved.showHint !== undefined ? saved.showHint : true;
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      learnedIds: state.learnedIds,
+      showHint: state.showHint
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function speakJapanese(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "ja-JP";
+  utter.rate = 0.85;
+  window.speechSynthesis.speak(utter);
+}
+
+function getCurrentTopic() {
+  return TOPICS.find(t => t.id === state.topicId) || TOPICS[0];
+}
+
+function getFilteredCards() {
+  const topic = getCurrentTopic();
+  if (state.filter === "learned") {
+    return topic.cards.filter(c => state.learnedIds.includes(c.id));
+  }
+  if (state.filter === "learning") {
+    return topic.cards.filter(c => !state.learnedIds.includes(c.id));
+  }
+  return [...topic.cards];
+}
+
+function getTotalCardCount() {
+  return TOPICS.reduce((sum, t) => sum + t.cards.length, 0);
+}
+
+function renderTopicPills() {
+  const container = document.getElementById("topicPills");
+  document.getElementById("topicCountText").textContent = `총 ${TOPICS.length}개`;
+  document.getElementById("totalLearnedBadge").textContent =
+    `전체 누적 ${state.learnedIds.length} / ${getTotalCardCount()}개 외움`;
+
+  container.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const btn = document.createElement("button");
+    btn.className = `topic-pill ${topic.id === state.topicId ? "active" : ""}`;
+    const learnedInTopic = topic.cards.filter(c => state.learnedIds.includes(c.id)).length;
+    btn.innerHTML = `<span>${topic.emoji}</span><span>${topic.name}</span><span class="pill-count">(${learnedInTopic}/${topic.cards.length})</span>`;
+    btn.addEventListener("click", () => {
+      state.topicId = topic.id;
+      state.filter = "all";
+      state.cardIndex = 0;
+      state.isFlipped = false;
+      document.getElementById("card3d").classList.remove("flipped");
+      renderAll();
+      setupQuizQuestion();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function renderFlashcardTab() {
+  const topic = getCurrentTopic();
+  const totalInTopic = topic.cards.length;
+  const learnedInTopic = topic.cards.filter(c => state.learnedIds.includes(c.id)).length;
+  const learningInTopic = totalInTopic - learnedInTopic;
+
+  document.getElementById("headerStepLabel").textContent =
+    `${topic.step} ${topic.name} 히라가나 ${totalInTopic}글자`;
+  document.getElementById("goalTitle").textContent = topic.goalLabel;
+  document.getElementById("goalStat").textContent = `${learnedInTopic} / ${totalInTopic} 외웠어요!`;
+  document.getElementById("goalProgressFill").style.width =
+    `${totalInTopic ? (learnedInTopic / totalInTopic) * 100 : 0}%`;
+
+  document.querySelectorAll(".status-btn").forEach(btn => {
+    const f = btn.dataset.filter;
+    btn.classList.toggle("active", f === state.filter);
+    if (f === "all") btn.textContent = `전체 (${totalInTopic})`;
+    if (f === "learning") btn.textContent = `연습 중 (${learningInTopic})`;
+    if (f === "learned") btn.textContent = `외웠어요 (${learnedInTopic})`;
+  });
+
+  document.getElementById("hintToggle").checked = state.showHint;
+
+  const list = getFilteredCards();
+  const completeBanner = document.getElementById("completeBanner");
+  const cardStage = document.getElementById("cardStage");
+  const navRow = document.querySelector(".nav-row");
+
+  if (list.length === 0) {
+    completeBanner.classList.add("show");
+    cardStage.style.display = "none";
+    navRow.style.display = "none";
+    return;
+  }
+
+  completeBanner.classList.remove("show");
+  cardStage.style.display = "block";
+  navRow.style.display = "grid";
+
+  if (state.cardIndex >= list.length) {
+    state.cardIndex = 0;
+  }
+
+  const card = list[state.cardIndex];
+  const isLearned = state.learnedIds.includes(card.id);
+
+  document.getElementById("frontSituation").textContent = card.situation;
+  document.getElementById("cardCounter").textContent = `${state.cardIndex + 1} / ${list.length}`;
+  document.getElementById("frontEmoji").textContent = card.emoji;
+  document.getElementById("frontKana").textContent = card.char;
+
+  const hintEl = document.getElementById("frontHint");
+  hintEl.textContent = card.pron;
+  hintEl.classList.toggle("hidden", !state.showHint);
+
+  document.getElementById("backPron").textContent = card.pron;
+  document.getElementById("backWord").textContent = `${card.word} (${card.reading})`;
+  document.getElementById("backMeaning").textContent = card.meaning;
+  document.getElementById("backTip").textContent = card.tip;
+
+  const badge = document.getElementById("backLearnedBadge");
+  badge.textContent = isLearned ? "외웠어요 ✓" : "연습 중";
+  badge.classList.toggle("is-learned", isLearned);
+}
+
+function renderOverviewTab() {
+  const topic = getCurrentTopic();
+  const learnedCount = topic.cards.filter(c => state.learnedIds.includes(c.id)).length;
+  document.getElementById("overviewTitle").textContent = `${topic.name} 히라가나 한눈에 보기`;
+  document.getElementById("overviewStat").textContent = `${learnedCount} / ${topic.cards.length} 외움`;
+
+  const grid = document.getElementById("overviewGrid");
+  grid.innerHTML = "";
+
+  topic.cards.forEach((card, idx) => {
+    const isLearned = state.learnedIds.includes(card.id);
+    const div = document.createElement("div");
+    div.className = `mini-card ${isLearned ? "learned" : ""}`;
+    div.innerHTML = `
+      <div class="mini-top">
+        <span class="mini-kana">${card.emoji} ${card.char}</span>
+        <button class="mini-sound" title="발음 듣기">🔊</button>
+      </div>
+      <div>
+        <div class="mini-meaning">${card.pron}</div>
+        <div class="mini-sub">${card.word} · ${card.meaning}</div>
+      </div>
+    `;
+    div.querySelector(".mini-sound").addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakJapanese(card.word);
+    });
+    div.addEventListener("click", () => {
+      state.filter = "all";
+      state.cardIndex = idx;
+      state.isFlipped = false;
+      document.getElementById("card3d").classList.remove("flipped");
+      switchTab("flashcard");
+    });
+    grid.appendChild(div);
+  });
+}
+
+function setupQuizQuestion() {
+  const topic = getCurrentTopic();
+  const pool = topic.cards;
+  const target = pool[Math.floor(Math.random() * pool.length)];
+
+  const allCards = TOPICS.flatMap(t => t.cards).filter(c => c.id !== target.id);
+  const distractors = [];
+  while (distractors.length < 3 && allCards.length > 0) {
+    const pickIdx = Math.floor(Math.random() * allCards.length);
+    const picked = allCards.splice(pickIdx, 1)[0];
+    if (!distractors.some(d => d.pron === picked.pron)) {
+      distractors.push(picked);
+    }
+  }
+
+  const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+  state.currentQuiz = { target, options, answered: false };
+
+  document.getElementById("quizTopicTitle").textContent = `${topic.name} 발음 맞히기 퀴즈`;
+  document.getElementById("quizScoreText").textContent =
+    `점수: ${state.quizScore} · 연속 정답: ${state.quizStreak}🔥`;
+  document.getElementById("quizKana").textContent = target.char;
+  document.getElementById("quizWordSub").textContent = `예시 단어: ${target.word} (${target.meaning})`;
+  document.getElementById("quizFeedback").textContent = "";
+
+  const optContainer = document.getElementById("quizOptions");
+  optContainer.innerHTML = "";
+
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-opt";
+    btn.textContent = `${opt.pron} · ${opt.meaning}`;
+    btn.addEventListener("click", () => {
+      if (state.currentQuiz.answered) return;
+      state.currentQuiz.answered = true;
+      const isCorrect = opt.id === target.id;
+      document.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+
+      if (isCorrect) {
+        btn.classList.add("correct");
+        state.quizScore += 10;
+        state.quizStreak += 1;
+        document.getElementById("quizFeedback").textContent = `정답이에요! '${target.char}'는 ${target.pron} (${target.word})입니다.`;
+        document.getElementById("quizFeedback").style.color = "var(--success)";
+        speakJapanese(target.word);
+      } else {
+        btn.classList.add("wrong");
+        state.quizStreak = 0;
+        document.querySelectorAll(".quiz-opt").forEach(b => {
+          if (b.textContent === `${target.pron} · ${target.meaning}`) {
+            b.classList.add("correct");
+          }
+        });
+        document.getElementById("quizFeedback").textContent = `아쉬워요! 정답은 '${target.pron} (${target.word})'입니다.`;
+        document.getElementById("quizFeedback").style.color = "#9E3B22";
+      }
+      document.getElementById("quizScoreText").textContent =
+        `점수: ${state.quizScore} · 연속 정답: ${state.quizStreak}🔥`;
+    });
+    optContainer.appendChild(btn);
+  });
+}
+
+function switchTab(tabName) {
+  state.tab = tabName;
+  document.querySelectorAll(".nav-tab").forEach(t => {
+    t.classList.toggle("active", t.dataset.tab === tabName);
+  });
+  document.getElementById("tab-flashcard").style.display = tabName === "flashcard" ? "flex" : "none";
+  document.getElementById("tab-quiz").classList.toggle("active", tabName === "quiz");
+  document.getElementById("tab-overview").classList.toggle("active", tabName === "overview");
+
+  if (tabName === "quiz") setupQuizQuestion();
+  if (tabName === "overview") renderOverviewTab();
+}
+
+function flipCard() {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  state.isFlipped = !state.isFlipped;
+  document.getElementById("card3d").classList.toggle("flipped", state.isFlipped);
+  const card = list[state.cardIndex];
+  speakJapanese(state.isFlipped ? card.word : card.char);
+}
+
+function nextCard() {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  state.isFlipped = false;
+  document.getElementById("card3d").classList.remove("flipped");
+  state.cardIndex = (state.cardIndex + 1) % list.length;
+  renderFlashcardTab();
+}
+
+function prevCard() {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  state.isFlipped = false;
+  document.getElementById("card3d").classList.remove("flipped");
+  state.cardIndex = (state.cardIndex - 1 + list.length) % list.length;
+  renderFlashcardTab();
+}
+
+function setLearnedStatus(learned) {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  const card = list[state.cardIndex];
+  const exists = state.learnedIds.includes(card.id);
+
+  if (learned && !exists) {
+    state.learnedIds.push(card.id);
+    showToast(`'${card.char}' 외웠어요 체크!`);
+  } else if (!learned && exists) {
+    state.learnedIds = state.learnedIds.filter(id => id !== card.id);
+    showToast(`'${card.char}' 다시 연습 목록에 넣었어요.`);
+  }
+  saveState();
+  renderAll();
+}
+
+function renderAll() {
+  renderTopicPills();
+  renderFlashcardTab();
+  if (state.tab === "overview") renderOverviewTab();
+}
+
+// Event Listeners
+document.querySelectorAll(".nav-tab").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll(".status-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.filter = btn.dataset.filter;
+    state.cardIndex = 0;
+    state.isFlipped = false;
+    document.getElementById("card3d").classList.remove("flipped");
+    renderFlashcardTab();
+  });
+});
+
+document.getElementById("hintToggle").addEventListener("change", (e) => {
+  state.showHint = e.target.checked;
+  saveState();
+  renderFlashcardTab();
+});
+
+document.getElementById("shuffleBtn").addEventListener("click", () => {
+  const topic = getCurrentTopic();
+  topic.cards.sort(() => Math.random() - 0.5);
+  state.cardIndex = 0;
+  state.isFlipped = false;
+  document.getElementById("card3d").classList.remove("flipped");
+  renderFlashcardTab();
+  showToast("카드를 무작위로 섞었어요!");
+});
+
+document.getElementById("card3d").addEventListener("click", (e) => {
+  if (e.target.closest("button")) return;
+  flipCard();
+});
+
+document.getElementById("backFlipBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  flipCard();
+});
+
+document.getElementById("frontSoundBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const list = getFilteredCards();
+  if (list.length) speakJapanese(list[state.cardIndex].char);
+});
+
+document.getElementById("backSoundBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const list = getFilteredCards();
+  if (list.length) speakJapanese(list[state.cardIndex].word);
+});
+
+document.getElementById("nextBtn").addEventListener("click", nextCard);
+document.getElementById("prevBtn").addEventListener("click", prevCard);
+document.getElementById("markLearnedBtn").addEventListener("click", () => setLearnedStatus(true));
+document.getElementById("markReviewBtn").addEventListener("click", () => setLearnedStatus(false));
+
+document.getElementById("goOverviewBtn").addEventListener("click", () => {
+  state.filter = "all";
+  switchTab("overview");
+});
+
+document.getElementById("quizSoundBtn").addEventListener("click", () => {
+  if (state.currentQuiz && state.currentQuiz.target) {
+    speakJapanese(state.currentQuiz.target.word);
+  }
+});
+
+document.getElementById("nextQuizBtn").addEventListener("click", setupQuizQuestion);
+
+document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  state.learnedIds = [];
+  saveState();
+  renderAll();
+  showToast("전체 학습 기록이 초기화되었습니다.");
+});
+
+document.addEventListener("keydown", (e) => {
+  if (state.tab !== "flashcard") return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    flipCard();
+  } else if (e.code === "ArrowRight") {
+    nextCard();
+  } else if (e.code === "ArrowLeft") {
+    prevCard();
+  } else if (e.key.toLowerCase() === "s") {
+    const list = getFilteredCards();
+    if (list.length) {
+      const c = list[state.cardIndex];
+      speakJapanese(state.isFlipped ? c.word : c.char);
+    }
+  }
+});
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>

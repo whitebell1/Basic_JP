@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이자카야 일본어 플래시카드</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFDF9;
+    --surface-soft: #EFECE4;
+    --card-front: #FFFDF8;
+    --card-back: #EEF5F0;
+    --text: #1F2623;
+    --muted: #5C6660;
+    --primary: #2F6F5E;
+    --primary-dark: #235548;
+    --primary-light: #E2EFEA;
+    --accent: #E07A5F;
+    --accent-light: #FCECE7;
+    --success: #2E7D32;
+    --success-light: #E8F5E9;
+    --border: #E2DDD2;
+    --shadow: 0 10px 28px rgba(31, 38, 35, 0.08);
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 56px;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(31, 38, 35, 0.04);
+  }
+
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-flag {
+    font-size: 1.5rem;
+  }
+
+  .brand-titles .step-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-titles h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-soft);
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-tab.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 20px 0;
+  }
+
+  /* Topic / Row Selector */
+  .topic-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(31, 38, 35, 0.03);
+  }
+
+  .topic-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .topic-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .total-badge {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .topic-pill {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .topic-pill:hover {
+    background: var(--surface-soft);
+    border-color: #CFC9BC;
+  }
+
+  .topic-pill.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+    font-weight: 700;
+  }
+
+  .topic-pill .pill-count {
+    font-size: 0.74rem;
+    opacity: 0.82;
+  }
+
+  /* Goal & Filter Bar */
+  .goal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(31, 38, 35, 0.03);
+  }
+
+  .goal-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .goal-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .goal-stat {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .progress-track {
+    height: 10px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #439A86);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 999px;
+  }
+
+  .sub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .status-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .status-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .status-btn.active {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: var(--primary);
+  }
+
+  .utility-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-soft);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .util-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .util-btn:hover {
+    background: var(--surface-soft);
+  }
+
+  /* Flashcard Stage */
+  .flashcard-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .complete-banner {
+    display: none;
+    width: 100%;
+    max-width: 560px;
+    background: var(--success-light);
+    border: 1.5px solid #A5D6A7;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .complete-banner.show {
+    display: block;
+  }
+
+  .complete-banner h2 {
+    font-size: 1.2rem;
+    color: var(--success);
+    margin-bottom: 6px;
+  }
+
+  .complete-banner p {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .card-stage {
+    width: 100%;
+    max-width: 560px;
+    height: 390px;
+    perspective: 1200px;
+    margin-bottom: 18px;
+  }
+
+  .card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+
+  .card-3d.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .face-front {
+    background: var(--card-front);
+  }
+
+  .face-back {
+    background: var(--card-back);
+    transform: rotateY(180deg);
+  }
+
+  .face-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .situation-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-soft);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .counter-pill {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .face-top,
+  .face-bottom {
+    flex-shrink: 0;
+  }
+
+  .face-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    margin-block: 8px;
+    gap: 8px;
+  }
+
+  .face-center > * {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  .big-emoji {
+    font-size: 1.575rem;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+
+  .phrase-main {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: calc(2.15rem - 2px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .hiragana-sub {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: calc(1rem - 2px);
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .face-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .sound-btn {
+    border: 1.5px solid var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .sound-btn:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .flip-guide {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Back face layout */
+  .back-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .learned-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .learned-pill.is-learned {
+    background: var(--success-light);
+    color: var(--success);
+    border-color: #A5D6A7;
+  }
+
+  .back-word {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: calc(1.65rem - 2px);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .back-meaning {
+    font-size: calc(1.4rem - 2px);
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .back-pron {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .back-tip {
+    font-size: 0.85rem;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.78);
+    padding: 9px 14px;
+    border-radius: 12px;
+    max-width: 96%;
+    line-height: 1.45;
+  }
+
+  .back-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Navigation & Mastery Bar */
+  .nav-row {
+    width: 100%;
+    max-width: 560px;
+    display: grid;
+    grid-template-columns: 1fr auto auto 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .btn:hover {
+    background: var(--surface-soft);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-review {
+    background: var(--accent-light);
+    color: #9E3B22;
+    border-color: #F3BEB0;
+  }
+
+  .btn-master {
+    background: var(--success-light);
+    color: var(--success);
+    border-color: #A5D6A7;
+  }
+
+  .shortcut-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  kbd {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 0.75rem;
+    font-family: inherit;
+  }
+
+  /* Quiz Section */
+  .quiz-box {
+    display: none;
+    max-width: 620px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .quiz-box.active {
+    display: block;
+  }
+
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .quiz-question-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px 18px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .quiz-phrase {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin: 8px 0 4px;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-opt {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    background: var(--surface-soft);
+    border-color: var(--primary);
+  }
+
+  .quiz-opt.correct {
+    background: var(--success-light);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .quiz-opt.wrong {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: #9E3B22;
+  }
+
+  .quiz-feedback {
+    min-height: 24px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  /* Overview Grid */
+  .overview-box {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .overview-box.active {
+    display: block;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .mini-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mini-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .mini-card.learned {
+    background: var(--success-light);
+    border-color: #A5D6A7;
+  }
+
+  .mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mini-emoji {
+    font-size: 1.5rem;
+  }
+
+  .mini-sound {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .mini-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .mini-meaning {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .mini-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .footer-bar {
+    max-width: 1040px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .reset-link {
+    background: none;
+    border: none;
+    color: var(--muted);
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 60;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .card-stage {
+      height: 360px;
+    }
+    .phrase-main {
+      font-size: calc(1.65rem - 2px);
+    }
+    .nav-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .quiz-options {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-flag">🇯🇵</span>
+      <div class="brand-titles">
+        <div class="step-label" id="headerStepLabel">1단계 입장 · 자리 안내 5표현</div>
+        <h1>이자카야 일본어 플래시카드</h1>
+      </div>
+    </div>
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="flashcard">플래시카드</button>
+      <button class="nav-tab" data-tab="quiz">미니 퀴즈</button>
+      <button class="nav-tab" data-tab="overview">한눈에 보기</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="topic-panel">
+    <div class="topic-header">
+      <div class="topic-title">📚 상황별 주제 선택 <span id="topicCountText">총 12개</span></div>
+      <div class="total-badge" id="totalLearnedBadge">전체 누적 0 / 50개 외움</div>
+    </div>
+    <div class="topic-pills" id="topicPills"></div>
+  </section>
+
+  <!-- Tab 1: Flashcard -->
+  <section id="tab-flashcard" class="flashcard-area">
+    <div class="goal-card">
+      <div class="goal-top">
+        <div class="goal-label" id="goalTitle">입장 · 자리 안내 표현 외우기 목표</div>
+        <div class="goal-stat" id="goalStat">0 / 3 외웠어요!</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="goalProgressFill"></div>
+      </div>
+      <div class="sub-controls">
+        <div class="status-filters" id="statusFilters">
+          <button class="status-btn active" data-filter="all">전체 (3)</button>
+          <button class="status-btn" data-filter="learning">연습 중 (3)</button>
+          <button class="status-btn" data-filter="learned">외웠어요 (0)</button>
+        </div>
+        <div class="utility-actions">
+          <label class="toggle-chip">
+            <input type="checkbox" id="hintToggle" checked>
+            <span>앞면 히라가나 힌트</span>
+          </label>
+          <button class="util-btn" id="shuffleBtn">🔀 섞기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="complete-banner" id="completeBanner">
+      <h2>🎉 모두 외웠어요!</h2>
+      <p>대단해요! '전체' 탭으로 돌아가서 다시 복습하거나 미니 퀴즈에 도전해 보세요.</p>
+      <button class="btn btn-primary" id="goOverviewBtn">전체 카드 보기</button>
+    </div>
+
+    <div class="card-stage" id="cardStage">
+      <div class="card-3d" id="card3d">
+        <!-- Front -->
+        <div class="face face-front">
+          <div class="face-top">
+            <span class="situation-tag" id="frontSituation">점원</span>
+            <span class="counter-pill" id="cardCounter">1 / 3</span>
+          </div>
+          <div class="face-center">
+            <div class="big-emoji" id="frontEmoji">🚪</div>
+            <div class="phrase-main" id="frontPhrase">いらっしゃいませ！</div>
+            <div class="hiragana-sub" id="frontHiragana">いらっしゃいませ！</div>
+          </div>
+          <div class="face-bottom">
+            <button class="sound-btn" id="frontSoundBtn">🔊 소리 듣기</button>
+            <span class="flip-guide">눌러서 뜻 확인</span>
+          </div>
+        </div>
+
+        <!-- Back -->
+        <div class="face face-back">
+          <div class="face-top">
+            <span class="back-badge">💡 한국어 뜻 &amp; 활용 팁</span>
+            <span class="learned-pill" id="backLearnedBadge">연습 중</span>
+          </div>
+          <div class="face-center">
+            <div class="back-meaning" id="backMeaning">어서 오세요!</div>
+            <div class="back-word" id="backWord">いらっしゃいませ！</div>
+            <div class="back-tip" id="backTip"></div>
+          </div>
+          <div class="face-bottom">
+            <div class="back-actions">
+              <button class="sound-btn" id="backSoundBtn">🔊 듣기</button>
+              <button class="util-btn" id="backFlipBtn">↻ 뒤집기</button>
+            </div>
+            <span class="flip-guide">아래 버튼으로 학습 상태 표시</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" id="prevBtn">◀ 이전</button>
+      <button class="btn btn-review" id="markReviewBtn">더 연습할래요</button>
+      <button class="btn btn-master" id="markLearnedBtn">외웠어요!</button>
+      <button class="btn btn-primary" id="nextBtn">다음 ▶</button>
+    </div>
+
+    <div class="shortcut-hint">
+      키보드 단축키: <kbd>Space</kbd> 뒤집기 · <kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>S</kbd> 소리 듣기
+    </div>
+  </section>
+
+  <!-- Tab 2: Mini Quiz -->
+  <section id="tab-quiz" class="quiz-box">
+    <div class="quiz-header">
+      <div class="topic-title" id="quizTopicTitle">입장 · 자리 안내 뜻 맞히기 퀴즈</div>
+      <div class="goal-stat" id="quizScoreText">점수: 0 · 연속 정답: 0🔥</div>
+    </div>
+    <div class="quiz-question-card">
+      <div class="situation-tag" id="quizPromptLabel">이 표현의 한국어 뜻은 무엇일까요?</div>
+      <div class="quiz-phrase" id="quizPhrase">いらっしゃいませ！</div>
+      <div class="back-pron" id="quizHiraganaSub">いらっしゃいませ！</div>
+      <button class="sound-btn" style="margin-top: 12px;" id="quizSoundBtn">🔊 발음 듣기</button>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div style="display: flex; justify-content: flex-end;">
+      <button class="btn btn-primary" id="nextQuizBtn">다음 문제 ▶</button>
+    </div>
+  </section>
+
+  <!-- Tab 3: Overview -->
+  <section id="tab-overview" class="overview-box">
+    <div class="topic-header">
+      <div>
+        <div class="topic-title" id="overviewTitle">이자카야 표현 한눈에 보기</div>
+        <div class="shortcut-hint" style="text-align: left;">카드를 누르면 해당 카드로 이동하고, 스피커를 누르면 소리가 나요.</div>
+      </div>
+      <span class="total-badge" id="overviewStat">0 / 3 외움</span>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </section>
+</main>
+
+<footer class="footer-bar">
+  <span>학습 기록은 브라우저에 자동 저장됩니다.</span>
+  <button class="reset-link" id="resetProgressBtn">전체 학습 기록 초기화</button>
+</footer>
+
+<div class="toast" id="toast">알림 메시지</div>
+
+<script>
+const TOPICS = [
+  {
+    "id": "izakaya-basic-1",
+    "step": "1단계",
+    "name": "입장 · 자리 안내",
+    "emoji": "🚪",
+    "goalLabel": "입장 · 자리 안내 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-basic-1-1",
+        "jp": "いらっしゃいませ！",
+        "hira": "いらっしゃいませ！",
+        "meaning": "어서 오세요!",
+        "situation": "점원",
+        "emoji": "🚪",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-1-2",
+        "jp": "何名様ですか？",
+        "hira": "なんめいさまですか？",
+        "meaning": "몇 분이세요?",
+        "situation": "점원",
+        "emoji": "🚪",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-1-3",
+        "jp": "一人です／二人です／三人です／四人です",
+        "hira": "ひとりです／ふたりです／さんにんです／よにんです",
+        "meaning": "한 명이요 / 두 명이요 / 세 명이요 / 네 명이요.",
+        "situation": "손님",
+        "emoji": "🚪",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-1-4",
+        "jp": "満席です。",
+        "hira": "まんせきです。",
+        "meaning": "만석입니다.",
+        "situation": "점원",
+        "emoji": "🚪",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-1-5",
+        "jp": "待ちます。",
+        "hira": "まちます。",
+        "meaning": "기다릴게요.",
+        "situation": "손님",
+        "emoji": "🚪",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-basic-2",
+    "step": "2단계",
+    "name": "주문 · 기본 세팅",
+    "emoji": "🍺",
+    "goalLabel": "주문 · 기본 세팅 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-basic-2-1",
+        "jp": "すみません！",
+        "hira": "すみません！",
+        "meaning": "저기요! (점원을 부를 때)",
+        "situation": "손님",
+        "emoji": "🍺",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-2-2",
+        "jp": "とりあえず、生で。",
+        "hira": "とりあえず、なまで。",
+        "meaning": "일단 생맥주로요.",
+        "situation": "손님",
+        "emoji": "🍺",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-2-3",
+        "jp": "一つ／二つ／三つ／四つ",
+        "hira": "ひとつ／ふたつ／みっつ／よっつ",
+        "meaning": "하나 / 둘 / 셋 / 넷",
+        "situation": "수량",
+        "emoji": "🍺",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-2-4",
+        "jp": "これ、お願いします。",
+        "hira": "これ、おねがいします。",
+        "meaning": "이거 주세요.",
+        "situation": "손님",
+        "emoji": "🍺",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-2-5",
+        "jp": "ちょっと待ってください。",
+        "hira": "ちょっとまってください。",
+        "meaning": "잠시만 기다려 주세요.",
+        "situation": "요청",
+        "emoji": "🍺",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-2-6",
+        "jp": "小皿ください。",
+        "hira": "こざらください。",
+        "meaning": "앞접시 주세요.",
+        "situation": "손님",
+        "emoji": "🍺",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-2-7",
+        "jp": "お通し",
+        "hira": "おとおし",
+        "meaning": "기본 안주. 자릿세 성격으로 별도 요금이 붙는 경우가 있어요.",
+        "situation": "가게 표현",
+        "emoji": "🍺",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-basic-3",
+    "step": "3단계",
+    "name": "사장님과 대화",
+    "emoji": "🏮",
+    "goalLabel": "사장님과 대화 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-0-1",
+        "jp": "大将",
+        "hira": "たいしょう",
+        "meaning": "이자카야나 초밥집에서 사장님이나 주방장을 친근하게 부르는 말.",
+        "situation": "호칭",
+        "emoji": "🏮",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-3-2",
+        "jp": "本日のおすすめは何ですか？",
+        "hira": "ほんじつのおすすめはなんですか？",
+        "meaning": "오늘 추천 메뉴는 뭐예요?",
+        "situation": "손님",
+        "emoji": "🏮",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-3-3",
+        "jp": "じゃあ、それにします。",
+        "hira": "じゃあ、それにします。",
+        "meaning": "그럼 그걸로 할게요.",
+        "situation": "손님",
+        "emoji": "🏮",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-3-4",
+        "jp": "おいしいです！",
+        "hira": "おいしいです！",
+        "meaning": "맛있어요!",
+        "situation": "손님",
+        "emoji": "🏮",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-3-5",
+        "jp": "大将、よかったら一杯どうぞ。",
+        "hira": "たいしょう、よかったらいっぱいどうぞ。",
+        "meaning": "사장님, 괜찮으시면 한 잔 하세요.",
+        "situation": "손님",
+        "emoji": "🏮",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-3-6",
+        "jp": "いただきます！",
+        "hira": "いただきます！",
+        "meaning": "잘 먹겠습니다!",
+        "situation": "식사 인사",
+        "emoji": "🏮",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-basic-4",
+    "step": "4단계",
+    "name": "옆자리 손님과 대화",
+    "emoji": "💬",
+    "goalLabel": "옆자리 손님과 대화 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-basic-4-1",
+        "jp": "乾杯！",
+        "hira": "かんぱい！",
+        "meaning": "건배!",
+        "situation": "인사",
+        "emoji": "💬",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-4-2",
+        "jp": "それ、何ですか？おいしそうですね。",
+        "hira": "それ、なんですか？おいしそうですね。",
+        "meaning": "그거 뭐예요? 맛있어 보이네요.",
+        "situation": "질문 · 반응",
+        "emoji": "💬",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-4-3",
+        "jp": "日本語、お上手ですね！",
+        "hira": "にほんご、おじょうずですね！",
+        "meaning": "일본어 잘하시네요!",
+        "situation": "칭찬",
+        "emoji": "💬",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-basic-5",
+    "step": "5단계",
+    "name": "라스트 오더 · 계산 · 퇴장",
+    "emoji": "🧾",
+    "goalLabel": "라스트 오더 · 계산 · 퇴장 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-basic-5-1",
+        "jp": "ラストオーダーです。",
+        "hira": "らすとおーだーです。",
+        "meaning": "마지막 주문 받습니다.",
+        "situation": "점원",
+        "emoji": "🧾",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-5-2",
+        "jp": "お会計、お願いします。",
+        "hira": "おかいけい、おねがいします。",
+        "meaning": "계산 부탁드려요.",
+        "situation": "손님",
+        "emoji": "🧾",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-5-3",
+        "jp": "ごちそうさまでした！",
+        "hira": "ごちそうさまでした！",
+        "meaning": "잘 먹었습니다!",
+        "situation": "손님",
+        "emoji": "🧾",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-basic-5-4",
+        "jp": "また来ます！",
+        "hira": "またきます！",
+        "meaning": "또 올게요!",
+        "situation": "손님",
+        "emoji": "🧾",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-0",
+    "step": "호칭",
+    "name": "카운터석 호칭",
+    "emoji": "🏮",
+    "goalLabel": "카운터석 호칭 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-0-2",
+        "jp": "マスター",
+        "hira": "ますたー",
+        "meaning": "바나 카페의 주인을 부르는 호칭.",
+        "situation": "호칭",
+        "emoji": "🏮",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-0-3",
+        "jp": "ママ",
+        "hira": "まま",
+        "meaning": "스낵바 등에서 여성 사장님을 부르는 호칭.",
+        "situation": "호칭",
+        "emoji": "🏮",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-0-4",
+        "jp": "親方",
+        "hira": "おやかた",
+        "meaning": "초밥집 등에서 장인이나 일을 이끄는 책임자를 부르는 호칭.",
+        "situation": "호칭",
+        "emoji": "🏮",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-1",
+    "step": "미션 1",
+    "name": "말 거는 타이밍",
+    "emoji": "💬",
+    "goalLabel": "말 거는 타이밍 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-1-1",
+        "jp": "いらっしゃい！",
+        "hira": "いらっしゃい！",
+        "meaning": "어서 와요!",
+        "situation": "점원",
+        "emoji": "💬",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-1-2",
+        "jp": "大将、ちょっといいですか？",
+        "hira": "たいしょう、ちょっといいですか？",
+        "meaning": "사장님, 잠깐 괜찮으세요?",
+        "situation": "손님",
+        "emoji": "💬",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-1-3",
+        "jp": "お、いいよ。",
+        "hira": "お、いいよ。",
+        "meaning": "어, 괜찮아.",
+        "situation": "점원",
+        "emoji": "💬",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-2",
+    "step": "미션 2",
+    "name": "예산 정해서 맡기기",
+    "emoji": "🍢",
+    "goalLabel": "예산 정해서 맡기기 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-2-1",
+        "jp": "三千円くらいで、お任せできますか？",
+        "hira": "さんぜんえんくらいで、おまかせできますか？",
+        "meaning": "3천 엔 정도로 메뉴를 맡겨도 될까요?",
+        "situation": "손님",
+        "emoji": "🍢",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-2-2",
+        "jp": "苦手なもの、ある？",
+        "hira": "にがてなもの、ある？",
+        "meaning": "못 먹는 거 있어?",
+        "situation": "점원",
+        "emoji": "🍢",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-2-3",
+        "jp": "特にないです！",
+        "hira": "とくにないです！",
+        "meaning": "딱히 없어요!",
+        "situation": "손님",
+        "emoji": "🍢",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-2-4",
+        "jp": "任せて！",
+        "hira": "まかせて！",
+        "meaning": "맡겨 줘!",
+        "situation": "점원",
+        "emoji": "🍢",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-3",
+    "step": "미션 3",
+    "name": "요리 칭찬하기",
+    "emoji": "✨",
+    "goalLabel": "요리 칭찬하기 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-3-1",
+        "jp": "これ、どうやって作るんですか？",
+        "hira": "これ、どうやってつくるんですか？",
+        "meaning": "이거 어떻게 만들어요?",
+        "situation": "손님",
+        "emoji": "✨",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-3-2",
+        "jp": "それは秘密。",
+        "hira": "それはひみつ。",
+        "meaning": "그건 비밀이야.",
+        "situation": "점원",
+        "emoji": "✨",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-3-3",
+        "jp": "さすがですね！",
+        "hira": "さすがですね！",
+        "meaning": "역시 대단하세요!",
+        "situation": "손님",
+        "emoji": "✨",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-3-4",
+        "jp": "すごいですね！",
+        "hira": "すごいですね！",
+        "meaning": "와, 대단하네요!",
+        "situation": "손님",
+        "emoji": "✨",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-4",
+    "step": "미션 4",
+    "name": "가게 이야기 묻기",
+    "emoji": "🏠",
+    "goalLabel": "가게 이야기 묻기 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-4-1",
+        "jp": "このお店、何年目ですか？",
+        "hira": "このおみせ、なんねんめですか？",
+        "meaning": "이 가게 몇 년 됐어요?",
+        "situation": "손님",
+        "emoji": "🏠",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-4-2",
+        "jp": "今年で二十年目。",
+        "hira": "ことしでにじゅうねんめ。",
+        "meaning": "올해로 20년째야.",
+        "situation": "점원",
+        "emoji": "🏠",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-5",
+    "step": "미션 5",
+    "name": "한국 이야기와 서비스",
+    "emoji": "🎁",
+    "goalLabel": "한국 이야기와 서비스 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-5-1",
+        "jp": "韓国にもこういうお店、ある？",
+        "hira": "かんこくにもこういうおみせ、ある？",
+        "meaning": "한국에도 이런 가게 있어?",
+        "situation": "점원",
+        "emoji": "🎁",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-5-2",
+        "jp": "ありますよ！屋台って言います。",
+        "hira": "ありますよ！やたいっていいます。",
+        "meaning": "있어요! 포장마차라고 해요.",
+        "situation": "손님",
+        "emoji": "🎁",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-5-3",
+        "jp": "へえ、行ってみたいな！",
+        "hira": "へえ、いってみたいな！",
+        "meaning": "오, 가 보고 싶다!",
+        "situation": "점원",
+        "emoji": "🎁",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-5-4",
+        "jp": "これ、サービス！",
+        "hira": "これ、さーびす！",
+        "meaning": "이건 서비스야!",
+        "situation": "점원",
+        "emoji": "🎁",
+        "tip": "여기서 サービス는 무료로 내주는 메뉴나 안주를 뜻해요."
+      },
+      {
+        "id": "izakaya-5-5",
+        "jp": "嬉しいです！ありがとうございます！",
+        "hira": "うれしいです！ありがとうございます！",
+        "meaning": "기뻐요! 감사합니다!",
+        "situation": "손님",
+        "emoji": "🎁",
+        "tip": ""
+      }
+    ]
+  },
+  {
+    "id": "izakaya-6",
+    "step": "미션 6",
+    "name": "다음을 약속하고 인사하기",
+    "emoji": "👋",
+    "goalLabel": "다음을 약속하고 인사하기 표현 외우기 목표",
+    "cards": [
+      {
+        "id": "izakaya-6-1",
+        "jp": "お店のカード、もらえますか？",
+        "hira": "おみせのかーど、もらえますか？",
+        "meaning": "가게 카드 받을 수 있어요?",
+        "situation": "손님",
+        "emoji": "👋",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-6-2",
+        "jp": "次は友達と来ます！",
+        "hira": "つぎはともだちときます！",
+        "meaning": "다음엔 친구랑 올게요!",
+        "situation": "손님",
+        "emoji": "👋",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-6-3",
+        "jp": "待ってるよ！",
+        "hira": "まってるよ！",
+        "meaning": "기다릴게!",
+        "situation": "점원",
+        "emoji": "👋",
+        "tip": ""
+      },
+      {
+        "id": "izakaya-6-4",
+        "jp": "また来てね！",
+        "hira": "またきてね！",
+        "meaning": "또 와요!",
+        "situation": "점원",
+        "emoji": "👋",
+        "tip": ""
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = "japanese_izakaya_flashcards_v1";
+
+let state = {
+  topicId: TOPICS[0].id,
+  tab: "flashcard",
+  filter: "all",
+  cardIndex: 0,
+  isFlipped: false,
+  showHint: true,
+  learnedIds: [],
+  quizScore: 0,
+  quizStreak: 0,
+  currentQuiz: null
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) {
+      state.learnedIds = Array.isArray(saved.learnedIds) ? saved.learnedIds.filter(id => TOPICS.some(topic => topic.cards.some(card => card.id === id))) : [];
+      state.showHint = saved.showHint !== undefined ? saved.showHint : true;
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      learnedIds: state.learnedIds,
+      showHint: state.showHint
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function speakJapanese(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const cleanText = text.replace(/／/g, " ");
+  const utter = new SpeechSynthesisUtterance(cleanText);
+  utter.lang = "ja-JP";
+  utter.rate = 0.88;
+  window.speechSynthesis.speak(utter);
+}
+
+function getCurrentTopic() {
+  return TOPICS.find(t => t.id === state.topicId) || TOPICS[0];
+}
+
+function getFilteredCards() {
+  const topic = getCurrentTopic();
+  if (state.filter === "learned") {
+    return topic.cards.filter(c => state.learnedIds.includes(c.id));
+  }
+  if (state.filter === "learning") {
+    return topic.cards.filter(c => !state.learnedIds.includes(c.id));
+  }
+  return [...topic.cards];
+}
+
+function getTotalCardCount() {
+  return TOPICS.reduce((sum, t) => sum + t.cards.length, 0);
+}
+
+function renderTopicPills() {
+  const container = document.getElementById("topicPills");
+  document.getElementById("topicCountText").textContent = `총 ${TOPICS.length}개`;
+  document.getElementById("totalLearnedBadge").textContent =
+    `전체 누적 ${state.learnedIds.length} / ${getTotalCardCount()}개 외움`;
+
+  container.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const btn = document.createElement("button");
+    btn.className = `topic-pill ${topic.id === state.topicId ? "active" : ""}`;
+    const learnedInTopic = topic.cards.filter(c => state.learnedIds.includes(c.id)).length;
+    btn.innerHTML = `<span>${topic.emoji}</span><span>${topic.name}</span><span class="pill-count">(${learnedInTopic}/${topic.cards.length})</span>`;
+    btn.addEventListener("click", () => {
+      state.topicId = topic.id;
+      state.filter = "all";
+      state.cardIndex = 0;
+      state.isFlipped = false;
+      document.getElementById("card3d").classList.remove("flipped");
+      renderAll();
+      setupQuizQuestion();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function renderFlashcardTab() {
+  const topic = getCurrentTopic();
+  const totalInTopic = topic.cards.length;
+  const learnedInTopic = topic.cards.filter(c => state.learnedIds.includes(c.id)).length;
+  const learningInTopic = totalInTopic - learnedInTopic;
+
+  document.getElementById("headerStepLabel").textContent =
+    `${topic.step} ${topic.name} ${totalInTopic}표현`;
+  document.getElementById("goalTitle").textContent = topic.goalLabel;
+  document.getElementById("goalStat").textContent = `${learnedInTopic} / ${totalInTopic} 외웠어요!`;
+  document.getElementById("goalProgressFill").style.width =
+    `${totalInTopic ? (learnedInTopic / totalInTopic) * 100 : 0}%`;
+
+  document.querySelectorAll(".status-btn").forEach(btn => {
+    const f = btn.dataset.filter;
+    btn.classList.toggle("active", f === state.filter);
+    if (f === "all") btn.textContent = `전체 (${totalInTopic})`;
+    if (f === "learning") btn.textContent = `연습 중 (${learningInTopic})`;
+    if (f === "learned") btn.textContent = `외웠어요 (${learnedInTopic})`;
+  });
+
+  document.getElementById("hintToggle").checked = state.showHint;
+
+  const list = getFilteredCards();
+  const completeBanner = document.getElementById("completeBanner");
+  const cardStage = document.getElementById("cardStage");
+  const navRow = document.querySelector(".nav-row");
+
+  if (list.length === 0) {
+    completeBanner.classList.add("show");
+    cardStage.style.display = "none";
+    navRow.style.display = "none";
+    return;
+  }
+
+  completeBanner.classList.remove("show");
+  cardStage.style.display = "block";
+  navRow.style.display = "grid";
+
+  if (state.cardIndex >= list.length) {
+    state.cardIndex = 0;
+  }
+
+  const card = list[state.cardIndex];
+  const isLearned = state.learnedIds.includes(card.id);
+
+  document.getElementById("frontSituation").textContent = card.situation;
+  document.getElementById("cardCounter").textContent = `${state.cardIndex + 1} / ${list.length}`;
+  document.getElementById("frontEmoji").textContent = card.emoji;
+  document.getElementById("frontPhrase").textContent = card.jp;
+  const hintEl = document.getElementById("frontHiragana");
+  hintEl.textContent = card.hira;
+  hintEl.hidden = !state.showHint || card.hira === card.jp;
+
+
+  document.getElementById("backMeaning").textContent = card.meaning;
+  document.getElementById("backWord").textContent = card.jp;
+  const backTip = document.getElementById("backTip");
+  backTip.textContent = card.tip;
+  backTip.hidden = !card.tip;
+
+  const badge = document.getElementById("backLearnedBadge");
+  badge.textContent = isLearned ? "외웠어요 ✓" : "연습 중";
+  badge.classList.toggle("is-learned", isLearned);
+}
+
+function renderOverviewTab() {
+  const topic = getCurrentTopic();
+  const learnedCount = topic.cards.filter(c => state.learnedIds.includes(c.id)).length;
+  document.getElementById("overviewTitle").textContent = `${topic.name} 표현 한눈에 보기`;
+  document.getElementById("overviewStat").textContent = `${learnedCount} / ${topic.cards.length} 외움`;
+
+  const grid = document.getElementById("overviewGrid");
+  grid.innerHTML = "";
+
+  topic.cards.forEach((card, idx) => {
+    const isLearned = state.learnedIds.includes(card.id);
+    const div = document.createElement("div");
+    div.className = `mini-card ${isLearned ? "learned" : ""}`;
+    div.innerHTML = `
+      <div class="mini-top">
+        <span>${card.emoji} ${card.situation}</span>
+        <button class="mini-sound" title="발음 듣기">🔊</button>
+      </div>
+      <div>
+        <div class="mini-jp">${card.jp}</div>
+        <div class="mini-sub" style="margin-bottom:4px;">${card.hira === card.jp ? "" : card.hira}</div>
+        <div class="mini-meaning">${card.meaning}</div>
+      </div>
+    `;
+    div.querySelector(".mini-sound").addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakJapanese(card.hira);
+    });
+    div.addEventListener("click", () => {
+      state.filter = "all";
+      state.cardIndex = idx;
+      state.isFlipped = false;
+      document.getElementById("card3d").classList.remove("flipped");
+      switchTab("flashcard");
+    });
+    grid.appendChild(div);
+  });
+}
+
+function setupQuizQuestion() {
+  const topic = getCurrentTopic();
+  const pool = topic.cards;
+  const target = pool[Math.floor(Math.random() * pool.length)];
+
+  const allCards = TOPICS.flatMap(t => t.cards).filter(c => c.id !== target.id && c.meaning !== target.meaning);
+  const distractors = [];
+  while (distractors.length < 3 && allCards.length > 0) {
+    const pickIdx = Math.floor(Math.random() * allCards.length);
+    const picked = allCards.splice(pickIdx, 1)[0];
+    if (!distractors.some(d => d.meaning === picked.meaning)) {
+      distractors.push(picked);
+    }
+  }
+
+  const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+  state.currentQuiz = { target, options, answered: false };
+
+  document.getElementById("quizTopicTitle").textContent = `${topic.name} 뜻 맞히기 퀴즈`;
+  document.getElementById("quizScoreText").textContent =
+    `점수: ${state.quizScore} · 연속 정답: ${state.quizStreak}🔥`;
+  document.getElementById("quizPhrase").textContent = target.jp;
+  document.getElementById("quizHiraganaSub").textContent = target.hira === target.jp ? "" : target.hira;
+  document.getElementById("quizFeedback").textContent = "";
+
+  const optContainer = document.getElementById("quizOptions");
+  optContainer.innerHTML = "";
+
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-opt";
+    btn.textContent = opt.meaning;
+    btn.addEventListener("click", () => {
+      if (state.currentQuiz.answered) return;
+      state.currentQuiz.answered = true;
+      const isCorrect = opt.id === target.id;
+      document.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+
+      if (isCorrect) {
+        btn.classList.add("correct");
+        state.quizScore += 10;
+        state.quizStreak += 1;
+        document.getElementById("quizFeedback").textContent = `정답이에요! '${target.jp}'는 "${target.meaning}"입니다.`;
+        document.getElementById("quizFeedback").style.color = "var(--success)";
+        speakJapanese(target.hira);
+      } else {
+        btn.classList.add("wrong");
+        state.quizStreak = 0;
+        document.querySelectorAll(".quiz-opt").forEach(b => {
+          if (b.textContent === target.meaning) {
+            b.classList.add("correct");
+          }
+        });
+        document.getElementById("quizFeedback").textContent = `아쉬워요! 정답은 "${target.meaning}"입니다.`;
+        document.getElementById("quizFeedback").style.color = "#9E3B22";
+      }
+      document.getElementById("quizScoreText").textContent =
+        `점수: ${state.quizScore} · 연속 정답: ${state.quizStreak}🔥`;
+    });
+    optContainer.appendChild(btn);
+  });
+}
+
+function switchTab(tabName) {
+  state.tab = tabName;
+  document.querySelectorAll(".nav-tab").forEach(t => {
+    t.classList.toggle("active", t.dataset.tab === tabName);
+  });
+  document.getElementById("tab-flashcard").style.display = tabName === "flashcard" ? "flex" : "none";
+  document.getElementById("tab-quiz").classList.toggle("active", tabName === "quiz");
+  document.getElementById("tab-overview").classList.toggle("active", tabName === "overview");
+
+  if (tabName === "quiz") setupQuizQuestion();
+  if (tabName === "overview") renderOverviewTab();
+}
+
+function flipCard() {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  state.isFlipped = !state.isFlipped;
+  document.getElementById("card3d").classList.toggle("flipped", state.isFlipped);
+  const card = list[state.cardIndex];
+  speakJapanese(card.hira);
+}
+
+function nextCard() {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  state.isFlipped = false;
+  document.getElementById("card3d").classList.remove("flipped");
+  state.cardIndex = (state.cardIndex + 1) % list.length;
+  renderFlashcardTab();
+}
+
+function prevCard() {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  state.isFlipped = false;
+  document.getElementById("card3d").classList.remove("flipped");
+  state.cardIndex = (state.cardIndex - 1 + list.length) % list.length;
+  renderFlashcardTab();
+}
+
+function setLearnedStatus(learned) {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  const card = list[state.cardIndex];
+  const exists = state.learnedIds.includes(card.id);
+
+  if (learned && !exists) {
+    state.learnedIds.push(card.id);
+    showToast(`'${card.meaning}' 외웠어요 체크!`);
+  } else if (!learned && exists) {
+    state.learnedIds = state.learnedIds.filter(id => id !== card.id);
+    showToast(`다시 연습 목록에 넣었어요.`);
+  }
+  saveState();
+  renderAll();
+}
+
+function renderAll() {
+  renderTopicPills();
+  renderFlashcardTab();
+  if (state.tab === "overview") renderOverviewTab();
+}
+
+// Event Listeners
+document.querySelectorAll(".nav-tab").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll(".status-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.filter = btn.dataset.filter;
+    state.cardIndex = 0;
+    state.isFlipped = false;
+    document.getElementById("card3d").classList.remove("flipped");
+    renderFlashcardTab();
+  });
+});
+
+document.getElementById("hintToggle").addEventListener("change", (e) => {
+  state.showHint = e.target.checked;
+  saveState();
+  renderFlashcardTab();
+});
+
+document.getElementById("shuffleBtn").addEventListener("click", () => {
+  const topic = getCurrentTopic();
+  topic.cards.sort(() => Math.random() - 0.5);
+  state.cardIndex = 0;
+  state.isFlipped = false;
+  document.getElementById("card3d").classList.remove("flipped");
+  renderFlashcardTab();
+  showToast("카드를 무작위로 섞었어요!");
+});
+
+document.getElementById("card3d").addEventListener("click", (e) => {
+  if (e.target.closest("button")) return;
+  flipCard();
+});
+
+document.getElementById("backFlipBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  flipCard();
+});
+
+document.getElementById("frontSoundBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const list = getFilteredCards();
+  if (list.length) speakJapanese(list[state.cardIndex].hira);
+});
+
+document.getElementById("backSoundBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const list = getFilteredCards();
+  if (list.length) speakJapanese(list[state.cardIndex].hira);
+});
+
+document.getElementById("nextBtn").addEventListener("click", nextCard);
+document.getElementById("prevBtn").addEventListener("click", prevCard);
+document.getElementById("markLearnedBtn").addEventListener("click", () => setLearnedStatus(true));
+document.getElementById("markReviewBtn").addEventListener("click", () => setLearnedStatus(false));
+
+document.getElementById("goOverviewBtn").addEventListener("click", () => {
+  state.filter = "all";
+  switchTab("overview");
+});
+
+document.getElementById("quizSoundBtn").addEventListener("click", () => {
+  if (state.currentQuiz && state.currentQuiz.target) {
+    speakJapanese(state.currentQuiz.target.hira);
+  }
+});
+
+document.getElementById("nextQuizBtn").addEventListener("click", setupQuizQuestion);
+
+document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  state.learnedIds = [];
+  saveState();
+  renderAll();
+  showToast("전체 학습 기록이 초기화되었습니다.");
+});
+
+document.addEventListener("keydown", (e) => {
+  if (state.tab !== "flashcard") return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    flipCard();
+  } else if (e.code === "ArrowRight") {
+    nextCard();
+  } else if (e.code === "ArrowLeft") {
+    prevCard();
+  } else if (e.key.toLowerCase() === "s") {
+    const list = getFilteredCards();
+    if (list.length) {
+      speakJapanese(list[state.cardIndex].hira);
+    }
+  }
+});
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>

@@ -64,6 +64,29 @@
     gap: 12px;
   }
 
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .home-link {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    color: var(--primary);
+    font-size: 1.35rem;
+    text-decoration: none;
+  }
+
+  .home-link:hover { background: var(--surface); }
+  .home-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
   .brand {
     display: flex;
     align-items: center;
@@ -855,11 +878,14 @@
         <h1>여행 일본어 플래시카드</h1>
       </div>
     </div>
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="flashcard">플래시카드</button>
-      <button class="nav-tab" data-tab="quiz">미니 퀴즈</button>
-      <button class="nav-tab" data-tab="overview">한눈에 보기</button>
-    </nav>
+    <div class="topbar-actions">
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="flashcard">플래시카드</button>
+        <button class="nav-tab" data-tab="quiz">미니 퀴즈</button>
+        <button class="nav-tab" data-tab="overview">한눈에 보기</button>
+      </nav>
+      <a class="home-link" href="https://whitebell1.github.io/Basic_JP/" aria-label="Basic_JP 학습 목차로 돌아가기" title="학습 목차">⌂</a>
+    </div>
   </div>
 </header>
 
